@@ -7,6 +7,11 @@
             "model": "container-config/{env:AI_CHEAP_MODEL}"
         }
     },
+    "compaction": {
+        "background": false,
+        "buffer": "10%",
+        "keep": { "tokens": 20000 }
+    },
     "model": "{env:OPENCODE_AI_MODEL}",
     "plugins": [
         "opencode-models-discovery"
@@ -25,6 +30,11 @@
                     "modelInfoFormat": "litellm"
                 },
                 "timeout": {env:AI_REQUEST_TIMEOUT}000
+            }
+        },
+        "opencode": {
+            "settings": {
+                "headerTimeout": 30000
             }
         }
     }

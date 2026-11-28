@@ -1,0 +1,53 @@
+{
+    "$schema": "https://opencode.ai/v2/cli.json",
+    "attention": {
+        "notifications": true
+    },
+    "keybinds": {
+        "app.exit": ["ctrl+d", "ctrl+q"],
+        "app.toggle.paste_summary": "ctrl+shift+i",
+        "command.palette.show": "ctrl+e",
+        "input.delete.word.backward": "ctrl+backspace",
+        "input.line.end": "end",
+        "input.line.home": "home",
+        "input.move.left": "left",
+        "input.move.right": "right",
+        "input.select.all": "ctrl+a",
+        "location.reload": "ctrl+r",
+        "model.cycle_recent": "none",
+        "model.dialog.favorite": "ctrl+b",
+        "model.list": "ctrl+l",
+        "prompt.autocomplete.complete": "tab",
+        "session.find": "ctrl+f",
+        "session.first": "ctrl+home",
+        "session.last": "ctrl+end",
+        "session.line.down": "ctrl+down",
+        "session.line.up": "ctrl+up",
+        "session.list": "ctrl+h",
+        "session.new": "ctrl+t",
+        "session.pin.toggle": "ctrl+b",
+        "session.rename": "f2",
+        "session.tab.close": "ctrl+w",
+        "session.tab.next": "ctrl+2",
+        "session.tab.previous": "ctrl+1",
+        "session.tab.history.forward": "ctrl+tab",
+        "session.tab.history.back": "ctrl+shift+tab",
+        "session.timeline": "ctrl+i",
+        "terminal.toggle": "ctrl+`",
+        "theme.switch": "ctrl+g",
+        "variant.cycle": "ctrl+space"
+    },
+    "prompt": {
+        "paste": "full"
+    },
+    "session": {
+        "permissions": "autoaccept",
+        "scrollbar": true,
+        "sidebar": "hide",
+        "thinking": "hide",
+        "verbosity": "low"
+    },
+    "terminal": {
+        "copy": "manual"
+    }
+}

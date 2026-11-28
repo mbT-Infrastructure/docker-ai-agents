@@ -8,10 +8,13 @@ fi
 
 
 exec "${COMMAND_RUNNER[@]}" "mkdir --parents ~/.config/opencode/ \
-    && ln --force --symbolic --target-directory ~/.config/opencode/ \
+    && ln --symbolic --target-directory ~/.config/opencode/ \
         /opt/ai-agent-library/{agents,skills} \
-    && ln --force --symbolic --no-target-directory /opt/ai-agent-library/prompts \
+        /usr/local/share/opencode/cli.json \
+            || true \
+    && ln --symbolic --no-target-directory /opt/ai-agent-library/prompts \
         ~/.config/opencode/commands \
+            || true \
     && replace-vars.sh /opt/ai-agent-library/AGENTS.md > ~/.config/opencode/AGENTS.md \
     && opencode service unset disabled \
     && opencode service set hostname 0.0.0.0 \
