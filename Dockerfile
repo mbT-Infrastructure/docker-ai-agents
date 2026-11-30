@@ -31,7 +31,8 @@ COPY files/opencode-config.json /usr/local/share/opencode/config.json
 COPY files/opencode-cli-config.json /usr/local/share/opencode/cli.json
 COPY files/hermes.desktop /usr/local/share/applications/
 COPY --from=builder /root/builder/ai-agent-library /opt/ai-agent-library
-COPY files/entrypoint-ai-agents.sh files/healthcheck-open-terminal.sh \
+COPY files/entrypoint-ai-agents.sh files/healthcheck-hermes.sh \
+    files/healthcheck-open-terminal.sh files/healthcheck-opencode.sh \
     files/run-hermes.sh files/run-open-terminal.sh files/run-opencode.sh \
     /usr/local/bin/
 
@@ -62,7 +63,9 @@ ENTRYPOINT [ "entrypoint-ai-agents.sh" ]
 CMD ["run-parallel.sh", "run-hermes.sh", "run-open-terminal.sh", "run-opencode.sh", \
     "run-docker.sh", "run-sshd.sh", "run-desktop.sh" ]
 
-HEALTHCHECK CMD [ "bash", "-c", "healthcheck-open-terminal.sh && healthcheck-sshd.sh" ]
+HEALTHCHECK CMD [ "bash", "-c", \
+    "healthcheck-hermes.sh && healthcheck-open-terminal.sh && healthcheck-opencode.sh \
+    && healthcheck-sshd.sh" ]
 
 LABEL org.opencontainers.image.licenses="MIT"
 LABEL org.opencontainers.image.source="https://github.com/mbt-Infrastructure/docker-ai-agents"
